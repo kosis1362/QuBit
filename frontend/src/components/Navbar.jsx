@@ -104,8 +104,8 @@ export default function Navbar({ onConsultClick, onSearchClick }) {
                 {/* Mega Menu Dropdown with Seamless Hover Bridge */}
                 <div
                   className={`absolute top-full left-0 pt-3 w-[960px] max-w-[92vw] z-50 transition-all duration-200 ${activeDropdown === 'what'
-                      ? 'opacity-100 translate-y-0 pointer-events-auto'
-                      : 'opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto'
+                    ? 'opacity-100 translate-y-0 pointer-events-auto'
+                    : 'opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto'
                     }`}
                 >
                   {/* Invisible Hover Safety Bridge spanning the gap */}
@@ -178,8 +178,8 @@ export default function Navbar({ onConsultClick, onSearchClick }) {
                 {/* Dropdown Menu with Seamless Hover Bridge */}
                 <div
                   className={`absolute top-full left-0 pt-3 w-72 z-50 transition-all duration-200 ${activeDropdown === 'who'
-                      ? 'opacity-100 translate-y-0 pointer-events-auto'
-                      : 'opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto'
+                    ? 'opacity-100 translate-y-0 pointer-events-auto'
+                    : 'opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto'
                     }`}
                 >
                   {/* Invisible Hover Safety Bridge */}
@@ -193,19 +193,13 @@ export default function Navbar({ onConsultClick, onSearchClick }) {
                     >
                       Mission & Continuous Innovation
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => { setActiveDropdown(null); handleSectionNav('#who-we-are-recognition'); }}
-                      className="w-full text-left block px-3.5 py-2.5 rounded-xl text-sm text-white/85 hover:text-white hover:bg-white/10 transition cursor-pointer"
-                    >
-                      Industry & Analyst Recognition
-                    </button>
+
                     <button
                       type="button"
                       onClick={() => { setActiveDropdown(null); handleSectionNav('#customer-stories'); }}
                       className="w-full text-left block px-3.5 py-2.5 rounded-xl text-sm text-white/85 hover:text-white hover:bg-white/10 transition cursor-pointer"
                     >
-                      Enterprise Customer Stories
+                      Customer Stories
                     </button>
                   </div>
                 </div>
