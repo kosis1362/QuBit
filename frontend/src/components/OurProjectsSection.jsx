@@ -28,14 +28,14 @@ export default function OurProjectsSection({ onConsultClick }) {
       icon: UsersIcon
     },
     {
-      id: 'proptech-digital-twin-bim',
-      title: 'Smart Real Estate & PropTech: Digitizing Property Management.',
-      subheading: 'Developing a modern real estate technology platform integrating cloud-based infrastructure, interactive Mapbox geospatial services, and intelligent property management workflows to enhance property discovery, streamline listing operations, and deliver seamless multi-user experiences.',
-      category: 'Cloud Edge & 3D Spatial Telemetry',
-      //badge: 'COMMERCIAL PROPTECH',
+      id: 'luxe-real-estates',
+      title: 'Luxe Real Estates — Full-Stack Real Estate Marketplace',
+      subheading: 'A centralized real estate marketplace connecting property buyers, sellers, and administrators with verified listings, advanced search, inquiries, and visit scheduling.',
+      category: 'Full-Stack Real Estate Marketplace',
+      //badge: 'REAL ESTATE MARKETPLACE',
       image: '/images/corporate_web_design_hero.jpg',
       demoUrl: 'https://real-estate-beta-beige.vercel.app/',
-      detailSlug: 'erp-employee-management-system', // Fallback to technical dossier
+      detailSlug: 'luxe-real-estates',
       tags: [],
       icon: Building2
     },

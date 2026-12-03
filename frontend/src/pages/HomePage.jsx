@@ -5,6 +5,7 @@ import AboutUsSection from '../components/AboutUsSection';
 import Services from '../components/Services';
 import CustomerStoriesSection from '../components/CustomerStoriesSection';
 import OurProjectsSection from '../components/OurProjectsSection';
+import TestimonialsSection from '../components/TestimonialsSection';
 import ConnectWithUsSection from '../components/ConnectWithUsSection';
 import Footer from '../components/Footer';
 
@@ -41,6 +42,9 @@ export default function HomePage({ onConsultClick, onSimulateClick }) {
 
           {/* Page 5: "Our Projects" with 4 Featured Project Cards */}
           <OurProjectsSection onConsultClick={onConsultClick} />
+
+          {/* Page 6: "What Our Clients Say" Testimonials */}
+          <TestimonialsSection />
 
           {/* Last Content Section: 1:1 Match to Screenshot 1 "Connect with us" (Occupies top 50% of viewport when scrolled) */}
           <ConnectWithUsSection onTalkClick={onConsultClick} />

@@ -205,6 +205,7 @@ function TechIcon({ type }) {
 export default function ProjectDetailPage({ onConsultClick }) {
   const { projectId } = useParams();
   const isKhata = projectId === 'khata-ai';
+  const isLuxe = projectId === 'luxe-real-estates';
   const [activeStackTab, setActiveStackTab] = useState('all'); // 'all' | 'frontend' | 'backend' | 'database' | 'cloud'
   const [openModules, setOpenModules] = useState({}); // Track each module independently
 
@@ -216,7 +217,59 @@ export default function ProjectDetailPage({ onConsultClick }) {
   };
 
   // High-level 7-Step Request and Data Flow
-  const dataFlowSteps = isKhata
+  const dataFlowSteps = isLuxe
+    ? [
+        {
+          step: '01',
+          title: 'Buyer / Seller UI',
+          layer: 'Presentation Layer',
+          tech: 'Next.js & TypeScript',
+          desc: 'Users search approved properties, publish listings, or book visits via Shadcn UI & Framer Motion.'
+        },
+        {
+          step: '02',
+          title: 'REST API Request',
+          layer: 'Client Networking',
+          tech: 'HTTPS / JSON',
+          desc: 'Next.js client dispatches authenticated requests to protected FastAPI REST endpoints.'
+        },
+        {
+          step: '03',
+          title: 'Clerk JWT Auth',
+          layer: 'Security Perimeter',
+          tech: 'RS256 & JWKS',
+          desc: 'Verifies Clerk RS256 tokens via JWKS and enforces buyer, seller, and admin role permissions.'
+        },
+        {
+          step: '04',
+          title: 'FastAPI Engine',
+          layer: 'Application Layer',
+          tech: 'Python & Pydantic',
+          desc: 'Validates payloads and executes listing approval, multi-filter search, inquiry, and visit logic.'
+        },
+        {
+          step: '05',
+          title: 'Cloudinary Media',
+          layer: 'Media Layer',
+          tech: 'Cloudinary CDN',
+          desc: 'Uploads, stores, and delivers property images with URLs linked to database records.'
+        },
+        {
+          step: '06',
+          title: 'Neon PostgreSQL',
+          layer: 'Data Layer',
+          tech: 'SQLAlchemy ORM',
+          desc: 'Persists Users, Properties, Property Images, Inquiries, and Appointments with relational integrity.'
+        },
+        {
+          step: '07',
+          title: 'Dashboard & Search Sync',
+          layer: 'Response Delivery',
+          tech: 'Next.js State',
+          desc: 'Returns verified listings, inquiry threads, and appointment statuses to role dashboards.'
+        }
+      ]
+    : isKhata
     ? [
         {
           step: '01',
@@ -443,7 +496,25 @@ export default function ProjectDetailPage({ onConsultClick }) {
   ];
 
   // Technical Stack Badges (Matching Brand Shield Badges Layout)
-  const techStackBadges = isKhata
+  const techStackBadges = isLuxe
+    ? [
+        { name: 'NEXT.JS', category: 'frontend', bg: '#000000', textColor: '#FFFFFF', icon: 'next' },
+        { name: 'REACT', category: 'frontend', bg: '#20232A', textColor: '#61DAFB', icon: 'react' },
+        { name: 'TYPESCRIPT', category: 'frontend', bg: '#3178C6', textColor: '#FFFFFF', icon: 'typescript' },
+        { name: 'TAILWIND CSS', category: 'frontend', bg: '#06B6D4', textColor: '#FFFFFF', icon: 'code' },
+        { name: 'SHADCN UI', category: 'frontend', bg: '#18181B', textColor: '#FFFFFF', icon: 'code' },
+        { name: 'FRAMER MOTION', category: 'frontend', bg: '#8B5CF6', textColor: '#FFFFFF', icon: 'code' },
+        { name: 'PYTHON', category: 'backend', bg: '#3776AB', textColor: '#FFFFFF', icon: 'python' },
+        { name: 'FASTAPI', category: 'backend', bg: '#009688', textColor: '#FFFFFF', icon: 'code' },
+        { name: 'CLERK', category: 'backend', bg: '#6C47FF', textColor: '#FFFFFF', icon: 'jwt' },
+        { name: 'POSTGRESQL', category: 'database', bg: '#336791', textColor: '#FFFFFF', icon: 'postgres' },
+        { name: 'NEON', category: 'database', bg: '#00E599', textColor: '#000000', icon: 'neon' },
+        { name: 'CLOUDINARY', category: 'cloud', bg: '#3448C5', textColor: '#FFFFFF', icon: 'code' },
+        { name: 'VERCEL', category: 'cloud', bg: '#000000', textColor: '#FFFFFF', icon: 'vercel' },
+        { name: 'RENDER', category: 'cloud', bg: '#46E3B7', textColor: '#000000', icon: 'render' },
+        { name: 'GITHUB', category: 'cloud', bg: '#181717', textColor: '#FFFFFF', icon: 'github' }
+      ]
+    : isKhata
     ? [
         { name: 'REACT.JS', category: 'frontend', bg: '#20232A', textColor: '#61DAFB', icon: 'react' },
         { name: 'VITE', category: 'frontend', bg: '#646CFF', textColor: '#FFFFFF', icon: 'vite' },
@@ -553,8 +624,20 @@ export default function ProjectDetailPage({ onConsultClick }) {
         {/* Full-Bleed Background Image */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <img
-            src={isKhata ? '/images/story_team_success_hd.jpg' : '/images/hr1.jpg'}
-            alt={isKhata ? 'Khata AI — Business Management SaaS' : 'ERP / Employee Management System'}
+            src={
+              isLuxe
+                ? '/images/corporate_web_design_hero.jpg'
+                : isKhata
+                ? '/images/story_team_success_hd.jpg'
+                : '/images/hr1.jpg'
+            }
+            alt={
+              isLuxe
+                ? 'Luxe Real Estates — Full-Stack Real Estate Marketplace'
+                : isKhata
+                ? 'Khata AI — Business Management SaaS'
+                : 'ERP / Employee Management System'
+            }
             className="w-full h-full object-cover object-center transform scale-105"
           />
 
@@ -577,7 +660,11 @@ export default function ProjectDetailPage({ onConsultClick }) {
               <Link to="/#our-projects" className="hover:text-white transition-colors">Projects</Link>
               <span className="text-white/40">/</span>
               <span className="text-white font-medium">
-                {isKhata ? 'Khata AI — Business Management SaaS' : 'ERP / Employee Management System'}
+                {isLuxe
+                  ? 'Luxe Real Estates'
+                  : isKhata
+                  ? 'Khata AI — Business Management SaaS'
+                  : 'ERP / Employee Management System'}
               </span>
             </nav>
 
@@ -591,12 +678,18 @@ export default function ProjectDetailPage({ onConsultClick }) {
 
             {/* Main Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-white mb-4 leading-[1.12]">
-              {isKhata ? 'Khata AI — Business Management SaaS' : 'ERP / Employee Management System'}
+              {isLuxe
+                ? 'Luxe Real Estates'
+                : isKhata
+                ? 'Khata AI — Business Management SaaS'
+                : 'ERP / Employee Management System'}
             </h1>
 
             {/* Sub-heading */}
             <p className="text-base sm:text-lg lg:text-[19px] text-white/90 font-light leading-relaxed mb-7 max-w-3xl">
-              {isKhata
+              {isLuxe
+                ? 'Full-Stack Real Estate Marketplace connecting property buyers, sellers, and administrators through verified listings, advanced search, inquiries, and visit scheduling.'
+                : isKhata
                 ? 'Full-stack business management SaaS application helping small and medium-sized businesses manage daily sales, inventory, billing, purchases, expenses, and analytics in one centralized digital platform.'
                 : 'Cross-platform ERP and Human Resource Management application unifying employee records, attendance telemetry, leave approvals, salary workflows, and PDF payslips across Web, Android, and iOS.'}
             </p>
@@ -604,7 +697,13 @@ export default function ProjectDetailPage({ onConsultClick }) {
             {/* Action CTAs: Button 1: Visit Website, Button 2: Consult Lead */}
             <div className="flex flex-wrap items-center gap-4 mb-2">
               <a
-                href={isKhata ? 'https://khata-ai-69e93.web.app/' : 'https://employee-management-system-rose-tau.vercel.app/'}
+                href={
+                  isLuxe
+                    ? 'https://real-estate-beta-beige.vercel.app/'
+                    : isKhata
+                    ? 'https://khata-ai-69e93.web.app/'
+                    : 'https://employee-management-system-rose-tau.vercel.app/'
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-[#FF462D] text-white text-sm font-semibold tracking-wide hover:bg-[#E0351E] transition-all cursor-pointer shadow-md hover:shadow-lg active:scale-95 group/btn"
@@ -632,7 +731,9 @@ export default function ProjectDetailPage({ onConsultClick }) {
               <div className="py-4 sm:py-5 md:px-6 first:pl-0 flex items-center gap-3 text-sm text-white/90">
                 <Smartphone className="w-5 h-5 text-[#FF462D] shrink-0" />
                 <span>
-                  {isKhata
+                  {isLuxe
+                    ? 'Frontend: Next.js, React, TypeScript & Tailwind CSS'
+                    : isKhata
                     ? 'Frontend: React.js, Vite, Chart.js & ExcelJS (Firebase)'
                     : 'Cross-Platform: Web, Android & iOS (React Native)'}
                 </span>
@@ -640,14 +741,20 @@ export default function ProjectDetailPage({ onConsultClick }) {
               <div className="py-4 sm:py-5 md:px-6 flex items-center gap-3 text-sm text-white/90">
                 <Server className="w-5 h-5 text-[#FF462D] shrink-0" />
                 <span>
-                  {isKhata
+                  {isLuxe
+                    ? 'Backend: Python & FastAPI REST APIs (Render)'
+                    : isKhata
                     ? 'Backend: Node.js & Express.js REST APIs (Render)'
                     : 'Backend: Java 17 & Spring Boot 3.2.4 REST APIs'}
                 </span>
               </div>
               <div className="py-4 sm:py-5 md:px-6 last:pr-0 flex items-center gap-3 text-sm text-white/90">
                 <Database className="w-5 h-5 text-[#FF462D] shrink-0" />
-                <span>Persistence: PostgreSQL Hosted on Neon Serverless</span>
+                <span>
+                  {isLuxe
+                    ? 'Storage & Auth: Neon PostgreSQL, Clerk & Cloudinary'
+                    : 'Persistence: PostgreSQL Hosted on Neon Serverless'}
+                </span>
               </div>
             </div>
           </div>
@@ -669,7 +776,13 @@ export default function ProjectDetailPage({ onConsultClick }) {
             </span>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-[-0.03em] leading-[1.12] text-[#111111] mb-8 w-full">
-              {isKhata ? (
+              {isLuxe ? (
+                <>
+                  Transforming property discovery{' '}
+                  <span className="text-[#8E8E93]">and listing governance,</span>{' '}
+                  into one structured marketplace.
+                </>
+              ) : isKhata ? (
                 <>
                   Replacing manual registers{' '}
                   <span className="text-[#8E8E93]">and scattered spreadsheets,</span>{' '}
@@ -687,7 +800,12 @@ export default function ProjectDetailPage({ onConsultClick }) {
             {/* Single Unified Narrative */}
             <div className="mb-14 w-full">
               <p className="text-lg sm:text-xl lg:text-[23px] font-normal tracking-[-0.015em] text-[#3A3A3C] leading-[1.55]">
-                {isKhata ? (
+                {isLuxe ? (
+                  <>
+                    Traditional real estate operations often involve scattered property listings, unverified information, manual property searches, and disconnected buyer-seller communication. So we came up with{' '}
+                    <span className="font-semibold text-[#111111]">Luxe Real Estates</span>—delivering property listing management, administrator verification, advanced multi-filter search, Cloudinary image delivery, buyer and seller dashboards, inquiries, and visit appointment scheduling in one unified platform.
+                  </>
+                ) : isKhata ? (
                   <>
                     Many small businesses manage their sales, purchases, inventory, expenses, supplier information, and financial records separately—making it difficult to maintain accurate records, monitor stock levels, calculate revenue and expenses, and understand overall business performance. So we came up with{' '}
                     <span className="font-semibold text-[#111111]">Khata AI</span>—delivering a centralized business dashboard, sales and billing management, real-time inventory tracking, supplier and purchase records, expense management, and visual reporting with Excel exports in one unified platform.
@@ -703,7 +821,35 @@ export default function ProjectDetailPage({ onConsultClick }) {
 
             {/* Horizontal 5-Card Key Value Pillars (Nura Card Style) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {(isKhata
+              {(isLuxe
+                ? [
+                    {
+                      title: 'Property Listings',
+                      desc: 'Create and manage property listings with titles, types, prices, locations, and images.',
+                      icon: Building2
+                    },
+                    {
+                      title: 'Admin Verification',
+                      desc: 'Administrator-controlled approval and rejection workflow before listings go live.',
+                      icon: ShieldCheck
+                    },
+                    {
+                      title: 'Advanced Search',
+                      desc: 'Filter approved properties by location, property type, minimum price, and maximum price.',
+                      icon: Activity
+                    },
+                    {
+                      title: 'Cloud Image Delivery',
+                      desc: 'Cloudinary uploads, storage, and fast image delivery linked to database records.',
+                      icon: Layers
+                    },
+                    {
+                      title: 'Visit Appointments',
+                      desc: 'Property visit requests with date/time selection, status tracking, and availability.',
+                      icon: CalendarCheck
+                    }
+                  ]
+                : isKhata
                 ? [
                     {
                       title: 'Business Analytics',
@@ -808,7 +954,17 @@ export default function ProjectDetailPage({ onConsultClick }) {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-black/[0.05]">
-                    {(isKhata
+                    {(isLuxe
+                      ? [
+                          { label: 'Project Category', val: 'Full-Stack Real Estate Marketplace', layer: 'Domain', icon: Layers },
+                          { label: 'Frontend & UI', val: 'Next.js, React, TypeScript, Tailwind CSS, Shadcn UI & Framer Motion', layer: 'UI Layer', icon: Cpu },
+                          { label: 'Backend Architecture', val: 'Python & FastAPI REST APIs (SQLAlchemy ORM & Pydantic)', layer: 'API Layer', icon: Server },
+                          { label: 'Security & Auth', val: 'Clerk JWT Auth, RS256 JWKS Verification & FastAPI RBAC', layer: 'Security', icon: ShieldCheck },
+                          { label: 'Database Design', val: 'Neon PostgreSQL (Users, Properties, Images, Inquiries, Appointments)', layer: 'Persistence', icon: Database },
+                          { label: 'Image Storage', val: 'Cloudinary Cloud Image Uploads & Delivery', layer: 'Media', icon: Smartphone },
+                          { label: 'Deployment & SCM', val: 'Vercel (Frontend), Render (Backend), GitHub', layer: 'Infrastructure', icon: GitBranch }
+                        ]
+                      : isKhata
                       ? [
                           { label: 'Project Category', val: 'Full-Stack Business Management SaaS Application', layer: 'Domain', icon: Layers },
                           { label: 'Frontend & UI', val: 'React.js, Vite, Chart.js & ExcelJS', layer: 'UI Layer', icon: Cpu },
@@ -1132,10 +1288,15 @@ export default function ProjectDetailPage({ onConsultClick }) {
 
           <div className="w-full mb-14">
             <span className="inline-block px-3 py-1 rounded-md bg-[#EAEAEA] text-[#555555] text-xs font-medium tracking-tight mb-5">
-              {isKhata ? '4. Key Features & Objectives' : '4. User Roles & Access Control'}
+              {isLuxe ? '4. Core Features & Architecture' : isKhata ? '4. Key Features & Objectives' : '4. User Roles & Access Control'}
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-[-0.03em] leading-[1.14] text-[#111111] mb-4">
-              {isKhata ? (
+              {isLuxe ? (
+                <>
+                  Core Capabilities{' '}
+                  <span className="text-[#8E8E93]">for verified real estate commerce.</span>
+                </>
+              ) : isKhata ? (
                 <>
                   Core Capabilities{' '}
                   <span className="text-[#8E8E93]">for unified SMB operations.</span>
@@ -1148,7 +1309,9 @@ export default function ProjectDetailPage({ onConsultClick }) {
               )}
             </h2>
             <p className="text-[15px] sm:text-base text-[#555555] leading-relaxed">
-              {isKhata
+              {isLuxe
+                ? 'Combining three-tier FastAPI architecture, Clerk RS256 authentication, Cloudinary media storage, and Neon PostgreSQL relational integrity.'
+                : isKhata
                 ? 'Bringing sales, inventory, billing, purchasing, expenses, and visual analytics together into one accessible digital assistant.'
                 : 'The frontend uses Expo Router route groups for role segregation, while Spring Security validates authorities on every API endpoint.'}
             </p>
@@ -1156,7 +1319,42 @@ export default function ProjectDetailPage({ onConsultClick }) {
 
           {/* 8 Cards Responsive Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {(isKhata
+            {(isLuxe
+              ? [
+                  {
+                    role: 'Property Listing Management',
+                    scope: 'Create and manage property listings with titles, descriptions, property types, prices, locations, and images.'
+                  },
+                  {
+                    role: 'Property Verification System',
+                    scope: 'Administrator-controlled approval and rejection workflow ensuring only verified listings are visible to buyers.'
+                  },
+                  {
+                    role: 'Advanced Property Search',
+                    scope: 'Search and filter approved properties by location, property type, minimum price, and maximum price.'
+                  },
+                  {
+                    role: 'Buyer & Seller Dashboards',
+                    scope: 'Dedicated dashboards for managing listings, viewing inquiries, tracking property visits, and monitoring activity.'
+                  },
+                  {
+                    role: 'Inquiry & Messaging System',
+                    scope: 'Property-specific buyer inquiries stored with relevant property and buyer context, plus in-app support messaging.'
+                  },
+                  {
+                    role: 'Appointments & Availability',
+                    scope: 'Property visit requests with date and time selection, appointment status tracking, and seller availability.'
+                  },
+                  {
+                    role: 'Security & Relational DB',
+                    scope: 'Clerk RS256 JWKS verification, FastAPI RBAC dependencies, and 5 normalized PostgreSQL entities on Neon.'
+                  },
+                  {
+                    role: 'Project Outcome',
+                    scope: 'Structured digital marketplace improving listing governance, buyer-seller interaction, and cloud scalability.'
+                  }
+                ]
+              : isKhata
               ? [
                   {
                     role: 'Business Dashboard & Analytics',
