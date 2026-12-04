@@ -4,8 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Building2,
-  Cpu,
-  ShoppingBag
+  Cpu
 } from 'lucide-react';
 
 export default function OurProjectsSection({ onConsultClick }) {
@@ -50,18 +49,6 @@ export default function OurProjectsSection({ onConsultClick }) {
       detailSlug: 'khata-ai',
       tags: [],
       icon: Cpu
-    },
-    {
-      id: 'omnichannel-ecommerce-suite',
-      title: 'Omnichannel Headless E-Commerce Suite',
-      subheading: 'High-concurrency headless commerce platform delivering sub-second page performance, multi-currency checkout, and real-time multi-warehouse inventory synchronization.',
-      category: 'Distributed Digital Commerce',
-      //badge: 'HEADLESS RETAIL',
-      image: '/images/ecommerce_hero.jpg',
-      demoUrl: 'https://qubit-commerce.vercel.app',
-      detailSlug: 'erp-employee-management-system',
-      tags: [],
-      icon: ShoppingBag
     }
   ];
 

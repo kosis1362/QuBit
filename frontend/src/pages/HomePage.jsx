@@ -32,7 +32,7 @@ export default function HomePage({ onConsultClick, onSimulateClick }) {
           <FloatingSectionNav />
 
           {/* Page 2: "About Us" */}
-          <AboutUsSection />
+          <AboutUsSection onContactClick={onConsultClick} />
 
           {/* Page 3: "Services" */}
           <Services />

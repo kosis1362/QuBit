@@ -104,8 +104,8 @@ export default function Navbar({ onConsultClick, onSearchClick }) {
                 {/* Mega Menu Dropdown with Seamless Hover Bridge */}
                 <div
                   className={`absolute top-full left-0 pt-3 w-[960px] max-w-[92vw] z-50 transition-all duration-200 ${activeDropdown === 'what'
-                      ? 'opacity-100 translate-y-0 pointer-events-auto'
-                      : 'opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto'
+                    ? 'opacity-100 translate-y-0 pointer-events-auto'
+                    : 'opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto'
                     }`}
                 >
                   {/* Invisible Hover Safety Bridge spanning the gap */}
@@ -160,56 +160,13 @@ export default function Navbar({ onConsultClick, onSearchClick }) {
               </div>
 
               {/* Who we are */}
-              <div
-                className="relative group py-2"
-                onMouseLeave={() => setActiveDropdown(null)}
+              <button
+                type="button"
+                onClick={() => handleSectionNav('#who-we-are')}
+                className="hover:text-[#FF462D] py-2 transition-colors cursor-pointer"
               >
-                <button
-                  type="button"
-                  onClick={() => toggleDropdown('who')}
-                  className="flex items-center gap-2 hover:text-[#FF462D] cursor-pointer transition-colors"
-                >
-                  <span>Who we are</span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-white/70 transition-transform duration-200 ${activeDropdown === 'who' ? 'rotate-180' : 'group-hover:rotate-180'
-                      }`}
-                  />
-                </button>
-                {/* Dropdown Menu with Seamless Hover Bridge */}
-                <div
-                  className={`absolute top-full left-0 pt-3 w-72 z-50 transition-all duration-200 ${activeDropdown === 'who'
-                      ? 'opacity-100 translate-y-0 pointer-events-auto'
-                      : 'opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto'
-                    }`}
-                >
-                  {/* Invisible Hover Safety Bridge */}
-                  <div className="absolute -top-3 left-0 right-0 h-4 bg-transparent" />
-
-                  <div className="bg-[#141414]/98 backdrop-blur-xl border border-white/15 rounded-2xl p-3.5 shadow-2xl">
-                    <button
-                      type="button"
-                      onClick={() => { setActiveDropdown(null); handleSectionNav('#who-we-are'); }}
-                      className="w-full text-left block px-3.5 py-2.5 rounded-xl text-sm text-white/85 hover:text-white hover:bg-white/10 transition cursor-pointer"
-                    >
-                      Mission & Continuous Innovation
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => { setActiveDropdown(null); handleSectionNav('#who-we-are-recognition'); }}
-                      className="w-full text-left block px-3.5 py-2.5 rounded-xl text-sm text-white/85 hover:text-white hover:bg-white/10 transition cursor-pointer"
-                    >
-                      Industry & Analyst Recognition
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => { setActiveDropdown(null); handleSectionNav('#customer-stories'); }}
-                      className="w-full text-left block px-3.5 py-2.5 rounded-xl text-sm text-white/85 hover:text-white hover:bg-white/10 transition cursor-pointer"
-                    >
-                      Enterprise Customer Stories
-                    </button>
-                  </div>
-                </div>
-              </div>
+                Who we are
+              </button>
 
               {/* Our Projects */}
               <button
