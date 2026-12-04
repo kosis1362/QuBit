@@ -104,7 +104,7 @@ export default function ContactConsultation({ id }) {
                   <MapPin className="w-4 h-4" />
                 </div>
                 <span className="text-sm font-medium text-[#222222]">
-                  India · Global Enterprise Delivery
+                  Nepal · Kathmandu
                 </span>
               </div>
 
@@ -113,7 +113,7 @@ export default function ContactConsultation({ id }) {
                   <Phone className="w-4 h-4" />
                 </div>
                 <span className="text-sm font-medium text-[#222222]">
-                  +91 98765 43210
+                  +977 9869421157
                 </span>
               </div>
             </div>
