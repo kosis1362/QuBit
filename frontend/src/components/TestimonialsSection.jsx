@@ -53,6 +53,8 @@ export default function TestimonialsSection() {
                     <img
                       src={item.image}
                       alt={item.alt}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>

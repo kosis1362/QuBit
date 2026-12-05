@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import usePageSEO from '../hooks/usePageSEO';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -206,6 +207,29 @@ export default function ProjectDetailPage({ onConsultClick }) {
   const { projectId } = useParams();
   const isKhata = projectId === 'khata-ai';
   const isLuxe = projectId === 'luxe-real-estates';
+
+  usePageSEO({
+    title: isLuxe
+      ? 'Luxe Real Estates — Full-Stack Real Estate Marketplace | QuBit Technologies'
+      : isKhata
+      ? 'Khata AI — Business Management SaaS | QuBit Technologies'
+      : 'ERP / Employee Management System | QuBit Technologies',
+    description: isLuxe
+      ? 'Full-Stack Real Estate Marketplace connecting property buyers, sellers, and administrators with verified listings, advanced search, inquiries, and visit scheduling.'
+      : isKhata
+      ? 'Full-stack business management SaaS helping small and medium-sized businesses manage daily sales, inventory, billing, purchases, expenses, and analytics.'
+      : 'Cross-platform ERP and Employee Management System unifying employee records, attendance telemetry, leave approvals, salary workflows, and PDF payslips.',
+    path: isLuxe
+      ? '/projects/luxe-real-estates'
+      : isKhata
+      ? '/projects/khata-ai'
+      : '/projects/erp-employee-management-system',
+    image: isLuxe
+      ? '/images/corporate_web_design_hero.jpg'
+      : isKhata
+      ? '/images/story_team_success_hd.jpg'
+      : '/images/hr1.jpg'
+  });
   const [activeStackTab, setActiveStackTab] = useState('all'); // 'all' | 'frontend' | 'backend' | 'database' | 'cloud'
   const [openModules, setOpenModules] = useState({}); // Track each module independently
 

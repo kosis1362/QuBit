@@ -9,6 +9,7 @@ import {
   Code2
 } from 'lucide-react';
 import { WHAT_WE_DO_SERVICES } from '../data/servicesData';
+import usePageSEO from '../hooks/usePageSEO';
 import WhyChooseUsSection from '../components/WhyChooseUsSection';
 import ConnectWithUsSection from '../components/ConnectWithUsSection';
 import Footer from '../components/Footer';
@@ -19,6 +20,13 @@ export default function ServiceDetailPage({ onConsultClick }) {
 
   // Find matching service or fallback to first
   const service = WHAT_WE_DO_SERVICES.find((s) => s.id === serviceId) || WHAT_WE_DO_SERVICES[0];
+
+  usePageSEO({
+    title: `${service.title} | QuBit Technologies`,
+    description: service.heroSubtitle || service.shortDesc,
+    path: `/services/${service.id}`,
+    image: service.heroImage || '/images/corporate_web_design_hero.jpg'
+  });
 
   const toggleFaq = (index) => {
     setOpenFaqIndex(openFaqIndex === index ? -1 : index);

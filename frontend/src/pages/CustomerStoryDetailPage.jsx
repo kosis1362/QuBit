@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Check, Building2, Timer, CheckCircle2 } from 'lucide-react';
 import { CUSTOMER_STORIES_DATA } from '../data/customerStoriesData';
+import usePageSEO from '../hooks/usePageSEO';
 import WhyChooseUsSection from '../components/WhyChooseUsSection';
 import ConnectWithUsSection from '../components/ConnectWithUsSection';
 import Footer from '../components/Footer';
@@ -9,6 +10,13 @@ import Footer from '../components/Footer';
 export default function CustomerStoryDetailPage({ onConsultClick }) {
   const { storyId } = useParams();
   const story = CUSTOMER_STORIES_DATA[storyId] || CUSTOMER_STORIES_DATA['erp-system'];
+
+  usePageSEO({
+    title: `${story.breadcrumb || story.title} | QuBit Technologies`,
+    description: story.intro?.lead || story.title,
+    path: `/customer-stories/${story.id}`,
+    image: story.heroMedia?.src || '/images/hr1.jpg'
+  });
 
   const [openPillars, setOpenPillars] = useState({ 0: true });
   const [openComplications, setOpenComplications] = useState({});

@@ -1,4 +1,5 @@
 import React from 'react';
+import usePageSEO from '../hooks/usePageSEO';
 import FloatingSectionNav from '../components/FloatingSectionNav';
 import Hero from '../components/Hero';
 import AboutUsSection from '../components/AboutUsSection';
@@ -10,6 +11,14 @@ import ConnectWithUsSection from '../components/ConnectWithUsSection';
 import Footer from '../components/Footer';
 
 export default function HomePage({ onConsultClick, onSimulateClick }) {
+  usePageSEO({
+    title: 'QuBit Technologies | Web Development & Digital Solutions',
+    description:
+      'QuBit Technologies builds modern websites, web applications and custom software solutions to help businesses grow.',
+    path: '/',
+    image: '/images/qubit-logo.png'
+  });
+
   return (
     <>
       {/* 
