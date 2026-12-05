@@ -4,8 +4,8 @@ import { Star } from 'lucide-react';
 const CLIENT_TESTIMONIALS = [
   {
     id: 1,
-    name: 'Rohan Mehta',
-    meta: '5 months ago · Founder, Khata AI Client',
+    name: 'Bednath Gautam',
+    meta: '2 months ago · Founder, Khata AI Client',
     quote:
       'Replacing our paper registers and disconnected Excel sheets with Khata AI completely transformed how we track sales, inventory, and expenses. Monthly reporting now takes minutes instead of days.',
     image: '/images/khata_ai_client.jpg',
@@ -29,10 +29,6 @@ export default function TestimonialsSection() {
 
         {/* Centered Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <span className="inline-block px-3.5 py-1 rounded-md bg-[#F2F7EC] border border-dashed border-[#B7D49A] text-[#5F8A3A] text-[10px] font-semibold uppercase tracking-[0.18em] mb-4">
-            CLIENT SUCCESS STORIES
-          </span>
-
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-normal tracking-tight text-[#1A1A1A] leading-tight mb-3">
             What Our Clients Say
           </h2>
